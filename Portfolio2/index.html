@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vanshika Babral — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="noise"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">VB<span class="dot">.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+          <span class="t-sun">☀</span>
+          <span class="t-moon">◗</span>
+        </span>
+      </button>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#about" class="mob-link">About</a></li>
+      <li><a href="#skills" class="mob-link">Skills</a></li>
+      <li><a href="#projects" class="mob-link">Projects</a></li>
+      <li><a href="#experience" class="mob-link">Experience</a></li>
+      <li><a href="#certificates" class="mob-link">Certificates</a></li>
+      <li><a href="#contact" class="mob-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow g1"></div>
+    <div class="hero-glow g2"></div>
+    <canvas class="particles-canvas" id="particlesCanvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-tag reveal">Full-Stack Developer · CSE @ LPU</div>
+      <h1 class="hero-name reveal">
+        <span class="line-wrap"><span class="line">Vanshika</span></span>
+        <span class="line-wrap"><span class="line italic-gold">Babral</span></span>
+      </h1>
+      <div class="hero-typing reveal">
+        <span class="typing-prefix">I </span><span id="typingText" class="typing-text"></span><span class="typing-cursor">|</span>
+      </div>
+      <p class="hero-sub reveal">Crafting elegant digital experiences through clean architecture, creative UI, and purposeful code.</p>
+      <div class="hero-cta reveal">
+        <a href="#projects" class="btn-primary">View Work</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+      <div class="hero-socials reveal">
+        <a href="https://github.com/Vanshikababral" target="_blank" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/vanshika-babral" target="_blank" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="mailto:vanshikababral@gmail.com" title="Email">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left">
+          <div class="section-label reveal">01 — About Me</div>
+          <h2 class="section-title reveal">Building at the<br><em>intersection</em> of<br>logic &amp; aesthetics.</h2>
+        </div>
+        <div class="about-right">
+          <p class="about-text reveal">I'm Vanshika Babral, a Computer Science Engineering student at Lovely Professional University with a deep passion for full-stack development. I architect scalable web applications, craft beautiful user interfaces, and turn complex ideas into clean digital products.</p>
+          <p class="about-text reveal">Beyond code, I actively contribute to women empowerment initiatives as a member of Hansini NGO and drive entrepreneurial culture as an Event Manager at E-Cell LPU.</p>
+          <div class="about-stats reveal">
+            <div class="stat"><span class="stat-num">7.29</span><span class="stat-label">CGPA</span></div>
+            <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Live Projects</span></div>
+            <div class="stat"><span class="stat-num">92.6%</span><span class="stat-label">Class XII</span></div>
+            <div class="stat"><span class="stat-num">11+</span><span class="stat-label">Certificates</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS — FLOATING LOGOS -->
+  <section class="section section-dark" id="skills">
+    <div class="container">
+      <div class="section-label reveal">02 — Skills</div>
+      <h2 class="section-title reveal">My Tech <em>Arsenal</em></h2>
+      <div class="skills-scene reveal">
+        <div class="skills-float-grid">
+
+          <div class="skill-bubble-wrap" style="--fx:0;--fy:0;--fd:0s;--fr:6s"><div class="skill-bubble-item"><i class="devicon-python-plain colored"></i><span>Python</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:1;--fy:0;--fd:0.3s;--fr:7s"><div class="skill-bubble-item"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:2;--fy:0;--fd:0.6s;--fr:5.5s"><div class="skill-bubble-item"><i class="devicon-java-plain colored"></i><span>Java</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:3;--fy:0;--fd:0.9s;--fr:6.5s"><div class="skill-bubble-item"><i class="devicon-php-plain colored"></i><span>PHP</span></div></div>
+
+          <div class="skill-bubble-wrap" style="--fx:0;--fy:1;--fd:1.2s;--fr:7s"><div class="skill-bubble-item"><i class="devicon-react-original colored"></i><span>React</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:1;--fy:1;--fd:1.5s;--fr:6s"><div class="skill-bubble-item"><i class="devicon-django-plain colored"></i><span>Django</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:2;--fy:1;--fd:1.8s;--fr:8s"><div class="skill-bubble-item"><i class="devicon-flask-original"></i><span>Flask</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:3;--fy:1;--fd:2.1s;--fr:5s"><div class="skill-bubble-item"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></div></div>
+
+          <div class="skill-bubble-wrap" style="--fx:0;--fy:2;--fd:2.4s;--fr:6.5s"><div class="skill-bubble-item"><i class="devicon-tailwindcss-plain colored"></i><span>Tailwind</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:1;--fy:2;--fd:2.7s;--fr:7.5s"><div class="skill-bubble-item"><i class="devicon-bootstrap-plain colored"></i><span>Bootstrap</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:2;--fy:2;--fd:3.0s;--fr:6s"><div class="skill-bubble-item"><i class="devicon-mysql-plain colored"></i><span>MySQL</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:3;--fy:2;--fd:3.3s;--fr:7s"><div class="skill-bubble-item"><i class="devicon-mongodb-plain colored"></i><span>MongoDB</span></div></div>
+
+          <div class="skill-bubble-wrap" style="--fx:0;--fy:3;--fd:3.6s;--fr:5.5s"><div class="skill-bubble-item"><i class="devicon-postgresql-plain colored"></i><span>PostgreSQL</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:1;--fy:3;--fd:3.9s;--fr:8s"><div class="skill-bubble-item"><i class="devicon-git-plain colored"></i><span>Git</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:2;--fy:3;--fd:4.2s;--fr:6s"><div class="skill-bubble-item"><i class="devicon-github-original"></i><span>GitHub</span></div></div>
+          <div class="skill-bubble-wrap" style="--fx:3;--fy:3;--fd:4.5s;--fr:7s"><div class="skill-bubble-item"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-label reveal">03 — Projects</div>
+      <h2 class="section-title reveal">Featured <em>Work</em></h2>
+      <div class="projects-list">
+        <div class="project-card reveal">
+          <div class="project-num">01</div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-date">Feb 2026 – Present</span>
+              <div class="project-tags"><span>Django</span><span>React</span><span>PostgreSQL</span><span>JWT</span><span>REST API</span></div>
+            </div>
+            <h3 class="project-title">Matrix <span>— Store Management System</span></h3>
+            <p class="project-desc">A decoupled full-stack application using Django REST Framework and React with JWT-based authentication, RBAC, a real-time Command Center dashboard with Recharts analytics, and automated low-stock visualization for business decision-making.</p>
+            <div class="project-links"><a href="#" class="project-link">Live Demo ↗</a></div>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-num">02</div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-date">Sep – Dec 2025</span>
+              <div class="project-tags"><span>MongoDB</span><span>Express.js</span><span>React</span><span>Node.js</span></div>
+            </div>
+            <h3 class="project-title">EduBoard <span>— Virtual Whiteboard</span></h3>
+            <p class="project-desc">A comprehensive MERN-stack virtual whiteboard enabling real-time collaboration between teachers and students, featuring sub-second data synchronization, concurrent session handling, and interactive drawing tools with a highly responsive React UI.</p>
+            <div class="project-links"><a href="#" class="project-link">Live Demo ↗</a></div>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-num">03</div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-date">Jun – Aug 2025</span>
+              <div class="project-tags"><span>Flask</span><span>React</span><span>Node.js</span><span>Tailwind CSS</span></div>
+            </div>
+            <h3 class="project-title">Hansini <span>— NGO Website</span></h3>
+            <p class="project-desc">A professional multi-page website for a women-led NGO built with Flask and React, featuring Home, Stories, and Join Us sections to amplify digital presence, support fundraising campaigns, and drive community outreach and volunteer recruitment.</p>
+            <div class="project-links"><a href="https://github.com/Vanshikababral" target="_blank" class="project-link">GitHub ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section section-dark" id="experience">
+    <div class="container">
+      <div class="section-label reveal">04 — Experience</div>
+      <h2 class="section-title reveal">Journey &amp; <em>Growth</em></h2>
+      <div class="exp-grid">
+        <div class="exp-col">
+          <h3 class="exp-col-title reveal">Work Experience</h3>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="tl-date">Dec 2025 – Present</span>
+              <h4>Online Exam Proctor</h4>
+              <p>Lovely Professional University</p>
+              <ul>
+                <li>Monitored remote exams to enforce academic integrity</li>
+                <li>Detected malpractice using specialized proctoring software</li>
+                <li>Resolved technical glitches for smooth assessment conduct</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="tl-date">Jun – Jul 2025</span>
+              <h4>DSA Training</h4>
+              <p>Cipher Schools</p>
+              <ul>
+                <li>Mastered Trees, Graphs, Hashing, DP, Sorting in Java</li>
+                <li>Performance-optimized problem solving at intermediate level</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="exp-col">
+          <h3 class="exp-col-title reveal">Extracurricular</h3>
+          <div class="cert-list">
+            <div class="cert-item reveal">
+              <span class="cert-icon">⬡</span>
+              <div><h4>Event Manager — E-Cell</h4><p>Division of Innovation &amp; Entrepreneurship, LPU</p></div>
+            </div>
+            <div class="cert-item reveal">
+              <span class="cert-icon">⬡</span>
+              <div><h4>Active Member — Hansini NGO</h4><p>Women Empowerment Initiatives</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section class="section" id="certificates">
+    <div class="container">
+      <div class="section-label reveal">05 — Certificates</div>
+      <h2 class="section-title reveal">Credentials &amp; <em>Achievements</em></h2>
+
+      <div class="cert-filters reveal">
+        <button class="cert-filter active" data-filter="all">All <span class="cf-count">12</span></button>
+        <button class="cert-filter" data-filter="nptel">NPTEL <span class="cf-count">1</span></button>
+        <button class="cert-filter" data-filter="cipher">Cipher Schools <span class="cf-count">2</span></button>
+        <button class="cert-filter" data-filter="coursera">Coursera <span class="cf-count">9</span></button>
+      </div>
+
+      <div class="certs-grid" id="certsGrid">
+        <div class="cert-card reveal" data-cat="nptel">
+          <div class="cert-card-top"><div class="cert-org-badge nptel">NPTEL</div><span class="cert-year">2024</span></div>
+          <h3>Cloud Computing</h3><p>IIT · Oct 2024</p>
+          <a href="https://archive.nptel.ac.in/content/noc/NOC25/SEM2/Ecertificates/106/noc25-cs107/Course/NPTEL25CS107S135870025110954455.pdf" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+        <div class="cert-card reveal" data-cat="cipher">
+          <div class="cert-card-top"><div class="cert-org-badge cipher">Cipher Schools</div><span class="cert-year">2025</span></div>
+          <h3>DSA in Java</h3><p>Cipher Schools · Jun–Jul 2025</p>
+          <a href="https://www.cipherschools.com/certificate?id=67e3fb0045b2b98d0db4e726" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+        <div class="cert-card reveal" data-cat="cipher">
+          <div class="cert-card-top"><div class="cert-org-badge cipher">Cipher Schools</div><span class="cert-year">2025</span></div>
+          <h3>Git &amp; GitHub</h3><p>Cipher Schools · 2025</p>
+          <a href="https://www.cipherschools.com/certificate?id=680fb364438493edbbcc9b03" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+        <div class="cert-card reveal" data-cat="coursera">
+          <div class="cert-card-top"><div class="cert-org-badge coursera">Coursera</div><span class="cert-year">2024</span></div>
+          <h3>Computer Communications Specialization</h3><p>Coursera · Dec 2024</p>
+          <a href="https://coursera.org/verify/specialization/SQCBC7F5L54N" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+        <div class="cert-card reveal" data-cat="coursera">
+          <div class="cert-card-top"><div class="cert-org-badge coursera">Coursera</div><span class="cert-year">2024</span></div>
+          <h3>Digital Systems: Logic Gates to Processors</h3><p>Coursera · 2024</p>
+          <a href="https://coursera.org/verify/R59FEZ1L4V8V" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+        <div class="cert-card reveal" data-cat="coursera">
+          <div class="cert-card-top"><div class="cert-org-badge coursera">Coursera</div><span class="cert-year">2024</span></div>
+          <h3>Introduction to Hardware &amp; Operating Systems</h3><p>Coursera · Sep 2024</p>
+          <a href="https://coursera.org/verify/EA3OMNO1B7S4" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+        <div class="cert-card reveal" data-cat="coursera">
+          <div class="cert-card-top"><div class="cert-org-badge coursera">Coursera</div><span class="cert-year">2024</span></div>
+          <h3>Packet Switching Networks &amp; Algorithms</h3><p>Coursera · 2024</p>
+          <a href="https://coursera.org/verify/EA3OMNO1B7S4" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+        <div class="cert-card reveal" data-cat="coursera">
+          <div class="cert-card-top"><div class="cert-org-badge coursera">Coursera</div><span class="cert-year">2024</span></div>
+          <h3>TCP/IP and Advanced Topics</h3><p>Coursera · 2024</p>
+          <a href="https://coursera.org/verify/8WTS0P63MZ4P" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+        <div class="cert-card reveal" data-cat="coursera">
+          <div class="cert-card-top"><div class="cert-org-badge coursera">Coursera</div><span class="cert-year">2024</span></div>
+          <h3>The Bits and Bytes of Computer Networking</h3><p>Coursera · 2024</p>
+          <a href="https://coursera.org/verify/D0CQ3DPED1IV" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+        <div class="cert-card reveal" data-cat="coursera">
+          <div class="cert-card-top"><div class="cert-org-badge coursera">Coursera</div><span class="cert-year">2024</span></div>
+          <h3>Peer-to-Peer Protocols &amp; Local Area Networks</h3><p>Coursera · 2024</p>
+          <a href="https://coursera.org/verify/WTL5SQDP3KJZ" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+        <div class="cert-card reveal" data-cat="coursera">
+          <div class="cert-card-top"><div class="cert-org-badge coursera">Coursera</div><span class="cert-year">2024</span></div>
+          <h3>Fundamentals of Network Communication</h3><p>Coursera · 2024</p>
+          <a href="https://coursera.org/verify/5CJJ5TTT6J1A" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+        <div class="cert-card reveal" data-cat="coursera">
+          <div class="cert-card-top"><div class="cert-org-badge coursera">Coursera</div><span class="cert-year">2024</span></div>
+          <h3>Communication in the 21st Century Workplace</h3><p>Coursera · 2024</p>
+          <a href="https://coursera.org/verify/6B510QNTWN97" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section-dark" id="contact">
+    <div class="container">
+      <div class="section-label reveal">06 — Contact</div>
+      <h2 class="section-title reveal">Let's <em>Collaborate</em></h2>
+      <p class="contact-sub reveal">Open to internships, collaborations, and exciting projects. Let's build something meaningful together.</p>
+      <div class="contact-cards reveal">
+        <a href="mailto:vanshikababral@gmail.com" class="contact-card"><span class="cc-icon">✉</span><span class="cc-label">Email</span><span class="cc-val">vanshikababral@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/vanshika-babral" target="_blank" class="contact-card"><span class="cc-icon">in</span><span class="cc-label">LinkedIn</span><span class="cc-val">vanshika-babral</span></a>
+        <a href="https://github.com/Vanshikababral" target="_blank" class="contact-card"><span class="cc-icon">&lt;/&gt;</span><span class="cc-label">GitHub</span><span class="cc-val">Vanshikababral</span></a>
+        <a href="tel:+919646521479" class="contact-card"><span class="cc-icon">☎</span><span class="cc-label">Phone</span><span class="cc-val">+91 96465 21479</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo">VB<span class="dot">.</span></span>
+        <span class="footer-copy">© 2026 Vanshika Babral. All rights reserved.</span>
+        <span class="footer-made">Made with <span class="heart">♥</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI CHATBOT -->
+  <div class="chatbot-launcher" id="chatLauncher">
+    <div class="chat-launcher-inner">
+      <svg class="chat-icon open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <svg class="chat-icon close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </div>
+    <span class="chat-badge">AI</span>
+  </div>
+
+  <div class="chatbot-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-avatar">VB</div>
+      <div class="chat-header-info">
+        <h4>Vanshika's AI Assistant</h4>
+        <span class="chat-status"><span class="status-dot"></span>Online</span>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">Hi! I'm Vanshika's personal AI 👋 Ask me anything about her skills, projects, or background!</div>
+      </div>
+    </div>
+    <div class="chat-chips" id="chatChips">
+      <button class="chat-chip">What are her skills?</button>
+      <button class="chat-chip">Tell me about projects</button>
+      <button class="chat-chip">View her certificates</button>
+      <button class="chat-chip">Available for internship?</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Ask about Vanshika..." autocomplete="off"/>
+      <button id="chatSend">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
