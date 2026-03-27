@@ -4,24 +4,13 @@
 
 // ===== CUSTOM CURSOR =====
 const cursorDot = document.querySelector('.cursor-dot');
-const cursorRing = document.querySelector('.cursor-ring');
-let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+let mouseX = 0, mouseY = 0;
 
 document.addEventListener('mousemove', e => {
-  mouseX = e.clientX; mouseY = e.clientY;
+  mouseX = e.clientX;
+  mouseY = e.clientY;
   cursorDot.style.left = mouseX + 'px';
   cursorDot.style.top = mouseY + 'px';
-});
-(function animRing() {
-  ringX += (mouseX - ringX) * 0.12;
-  ringY += (mouseY - ringY) * 0.12;
-  cursorRing.style.left = ringX + 'px';
-  cursorRing.style.top = ringY + 'px';
-  requestAnimationFrame(animRing);
-})();
-document.querySelectorAll('a, button, .cert-card, .project-card, .contact-card, .skill-bubble-item, .chat-chip, .cert-filter').forEach(el => {
-  el.addEventListener('mouseenter', () => cursorRing.classList.add('hovered'));
-  el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovered'));
 });
 
 
@@ -324,4 +313,131 @@ chatSend.addEventListener('click', () => sendMessage(chatInput.value));
 chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(chatInput.value); });
 chatChips.querySelectorAll('.chat-chip').forEach(chip => {
   chip.addEventListener('click', () => sendMessage(chip.textContent));
+});
+
+
+// ===== CERTIFICATE MODAL WITH PDF.js =====
+// Wait for PDF.js to load
+function waitForPDFLib(callback) {
+  if (typeof pdfjsLib !== 'undefined') {
+    callback();
+  } else {
+    setTimeout(() => waitForPDFLib(callback), 100);
+  }
+}
+
+waitForPDFLib(() => {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  const certModal = document.getElementById('certModal');
+  const certModalOverlay = document.getElementById('certModalOverlay');
+  const certModalClose = document.getElementById('certModalClose');
+  const certPdfCanvas = document.getElementById('certPdfCanvas');
+  const certPageNum = document.getElementById('certPageNum');
+  const certPrevPage = document.getElementById('certPrevPage');
+  const certNextPage = document.getElementById('certNextPage');
+  const certModalTitle = document.getElementById('certModalTitle');
+
+  let pdfDoc = null;
+  let pageNum = 1;
+  let pageRendering = false;
+  let pageNumPending = null;
+
+  function renderPage(num) {
+    if (!pdfDoc) return;
+    pageRendering = true;
+
+    pdfDoc.getPage(num).then(page => {
+      const viewport = page.getViewport({ scale: 2 });
+      certPdfCanvas.width = viewport.width;
+      certPdfCanvas.height = viewport.height;
+
+      const ctx = certPdfCanvas.getContext('2d');
+      if (!ctx) {
+        console.error('Canvas context not available');
+        return;
+      }
+
+      const renderContext = {
+        canvasContext: ctx,
+        viewport: viewport
+      };
+
+      page.render(renderContext).promise.then(() => {
+        pageRendering = false;
+        if (pageNumPending !== null) {
+          renderPage(pageNumPending);
+          pageNumPending = null;
+        }
+      }).catch(err => console.error('Error rendering page:', err));
+    }).catch(err => console.error('Error getting page:', err));
+
+    certPageNum.textContent = `Page ${num} of ${pdfDoc.numPages}`;
+    certPrevPage.disabled = num <= 1;
+    certNextPage.disabled = num >= pdfDoc.numPages;
+  }
+
+  function queuePageRender(num) {
+    if (!pdfDoc || num < 1 || num > pdfDoc.numPages) return;
+    if (pageRendering) {
+      pageNumPending = num;
+    } else {
+      pageNum = num;
+      renderPage(num);
+    }
+  }
+
+  certPrevPage.addEventListener('click', () => queuePageRender(pageNum - 1));
+  certNextPage.addEventListener('click', () => queuePageRender(pageNum + 1));
+
+  function openCertModal(pdfUrl, title) {
+    if (!pdfUrl) {
+      console.error('No PDF URL provided');
+      return;
+    }
+
+    certModalTitle.textContent = title || 'Certificate';
+    pageNum = 1;
+    pdfDoc = null;
+
+    console.log('Loading PDF from:', pdfUrl);
+
+    pdfjsLib.getDocument(pdfUrl).promise
+      .then(doc => {
+        pdfDoc = doc;
+        console.log('PDF loaded, pages:', doc.numPages);
+        renderPage(pageNum);
+      })
+      .catch(err => {
+        console.error('Error loading PDF:', err);
+        alert('Error loading certificate. Please check if the PDF file exists.');
+      });
+
+    certModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCertModal() {
+    certModal.classList.remove('open');
+    document.body.style.overflow = '';
+    pdfDoc = null;
+  }
+
+  certModalClose.addEventListener('click', closeCertModal);
+  certModalOverlay.addEventListener('click', closeCertModal);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && certModal.classList.contains('open')) closeCertModal();
+  });
+
+  // Certificate card click handlers
+  document.querySelectorAll('.cert-card').forEach(card => {
+    card.addEventListener('click', e => {
+      const link = card.querySelector('.cert-btn');
+      if (link && link.href) {
+        e.preventDefault();
+        const title = card.querySelector('h3').textContent;
+        openCertModal(link.href, title);
+      }
+    });
+  });
 });
